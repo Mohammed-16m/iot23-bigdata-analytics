@@ -2,16 +2,14 @@
 import redis
 
 
-def get_redis_connection():
+def get_redis_connection(db=0):
     """Create and return a Redis connection."""
     client = redis.Redis(
         host="localhost",
         port=6379,
-        db=0,
+        db=db,
         decode_responses=True
     )
 
-    # Verify connection
     client.ping()
-
     return client
